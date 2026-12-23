@@ -11,7 +11,8 @@
 
 (defsystem :zip
   :default-component-class silent-source-file
-  :depends-on (:salza2 :trivial-gray-streams :babel :cl-fad)
+  :depends-on (:salza2 :trivial-gray-streams :babel :cl-fad
+	       (:feature :egcl (:require :egcl-posix)))
   :description "Library for ZIP archive file reading and writing"
   :author "David Lichteblau and contributors <zip-devel@common-lisp.net>"
   :licence "Lisp-LGPL (and some parts BSD-style, see LICENSE for details)"

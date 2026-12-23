@@ -15,7 +15,7 @@
   #o640
   #-(or windows mswindows)
   (progn
-    #-(or sbcl allegro ccl)
+    #-(or sbcl allegro ccl egcl)
     (error "ZIP::FILE-MODE not ported")
     #+ccl
     (multiple-value-bind (win mode size mtime inode uid blocksize rmtime gid dev)
@@ -24,6 +24,8 @@
       mode)
     #+sbcl
     (sb-posix:stat-mode (sb-posix:stat pathname))
+    #+egcl
+    (egcl-posix:stat-mode (egcl-posix:stat pathname))
     #+allegro
     (excl.osi:stat-mode (excl.osi:lstat pathname))))
 
